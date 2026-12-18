@@ -44,3 +44,14 @@ export function HackerrankIcon({ className = "h-5 w-5" }: IconProps) {
     </svg>
   );
 }
+
+export function InsideroneIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M8 10.5v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="8" cy="7.5" r="1" fill="currentColor" />
+      <circle cx="14.5" cy="12.5" r="3.5" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  );
+}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, ExternalLink, Lock, ShieldCheck } from "lucide-react";
+import { CheckCircle2, ChevronDown, ExternalLink, Lock, ShieldCheck } from "lucide-react";
 import {
   featuredProjects,
   githubProjects,
@@ -206,6 +206,13 @@ function SmallCard({ project }: { project: GithubProject }) {
 
 export function Projects() {
   const [filter, setFilter] = useState<ProjectCategory>("All");
+  const [showMore, setShowMore] = useState(false);
+
+  const visibleFeatured = useMemo(
+    () => (showMore ? featuredProjects : featuredProjects.slice(0, 4)),
+    [showMore],
+  );
+  const hiddenFeaturedCount = Math.max(0, featuredProjects.length - 4);
 
   const allSmall = useMemo(() => [...githubProjects, ...privateProjects], []);
   const filtered = useMemo(
@@ -219,83 +226,124 @@ export function Projects() {
         <h3 className="font-display text-xl uppercase text-ink sm:text-2xl">Featured projects</h3>
       </Reveal>
       <div className="mt-6 grid gap-7 lg:grid-cols-2">
-        {featuredProjects.map((project, i) => (
+        {visibleFeatured.map((project, i) => (
           <Reveal key={project.title} delay={(i % 2) * 0.08} className="h-full">
             <FeaturedCard project={project} index={i} />
           </Reveal>
         ))}
       </div>
 
-      <Reveal className="mt-16">
-        <h3 className="font-display text-xl uppercase text-ink sm:text-2xl">More from GitHub</h3>
-        <p className="mt-1.5 text-sm font-semibold text-muted">
-          Repositories, private case studies, and open-source contributions.
-        </p>
-      </Reveal>
+      <div className="mt-8">
+        <button
+          type="button"
+          aria-expanded={showMore}
+          onClick={() => {
+            hapticTap();
+            setShowMore((v) => !v);
+          }}
+          className="chip px-4 py-2 text-sm font-bold"
+        >
+          {showMore
+            ? "Show fewer projects"
+            : `Show more projects (${hiddenFeaturedCount} more featured + ${allSmall.length} repos)`}
+          <ChevronDown
+            className={`size-4 transition-transform duration-200 ${showMore ? "rotate-180" : ""}`}
+            aria-hidden="true"
+          />
+        </button>
+      </div>
 
-      <Reveal className="mt-6">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
-          {projectCategories.map((category) => {
-            const count =
-              category === "All"
-                ? allSmall.length
-                : allSmall.filter((p) => p.tags.includes(category)).length;
-            const isActive = filter === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => {
-                  hapticTap();
-                  setFilter(category);
-                }}
-                className={`chip px-4 py-2 text-sm font-bold ${isActive ? "bg-accentfill" : ""}`}
+      <AnimatePresence initial={false}>
+        {showMore && (
+          <motion.div
+            key="more-projects"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="overflow-hidden"
+          >
+            <Reveal className="mt-14">
+              <h3 className="font-display text-xl uppercase text-ink sm:text-2xl">
+                More from GitHub
+              </h3>
+              <p className="mt-1.5 text-sm font-semibold text-muted">
+                Repositories, private case studies, and open-source contributions.
+              </p>
+            </Reveal>
+
+            <Reveal className="mt-6">
+              <div
+                className="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Filter projects by category"
               >
-                {category}
-                <span className="font-mono text-xs opacity-70">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-      </Reveal>
+                {projectCategories.map((category) => {
+                  const count =
+                    category === "All"
+                      ? allSmall.length
+                      : allSmall.filter((p) => p.tags.includes(category)).length;
+                  const isActive = filter === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => {
+                        hapticTap();
+                        setFilter(category);
+                      }}
+                      className={`chip px-4 py-2 text-sm font-bold ${
+                        isActive ? "bg-accentfill" : ""
+                      }`}
+                    >
+                      {category}
+                      <span className="font-mono text-xs opacity-70">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </Reveal>
 
-      <motion.ul layout className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {filtered.map((project) => (
-            <li key={project.name} className="h-full">
-              <SmallCard project={project} />
-            </li>
-          ))}
-        </AnimatePresence>
-      </motion.ul>
+            <motion.ul layout className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <AnimatePresence mode="popLayout">
+                {filtered.map((project) => (
+                  <li key={project.name} className="h-full">
+                    <SmallCard project={project} />
+                  </li>
+                ))}
+              </AnimatePresence>
+            </motion.ul>
 
-      <Reveal className="mt-12">
-        <div className="card p-5 sm:p-6">
-          <h4 className="font-display text-sm uppercase tracking-wide text-[#17130b]">
-            Open source and forks
-          </h4>
-          <ul className="mt-4 flex flex-wrap gap-2.5">
-            {openSourceRow.map((repo) => (
-              <li key={repo.name}>
-                <a
-                  href={repo.url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="chip px-3.5 py-1.5 text-sm font-bold"
-                >
-                  <GithubIcon className="size-4" />
-                  {repo.name}
-                  <span className="text-xs opacity-70">
-                    {repo.note}
-                    {repo.license ? ` · ${repo.license}` : ""}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Reveal>
+            <Reveal className="mt-12">
+              <div className="card p-5 sm:p-6">
+                <h4 className="font-display text-sm uppercase tracking-wide text-[#17130b]">
+                  Open source and forks
+                </h4>
+                <ul className="mt-4 flex flex-wrap gap-2.5">
+                  {openSourceRow.map((repo) => (
+                    <li key={repo.name}>
+                      <a
+                        href={repo.url}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="chip px-3.5 py-1.5 text-sm font-bold"
+                      >
+                        <GithubIcon className="size-4" />
+                        {repo.name}
+                        <span className="text-xs opacity-70">
+                          {repo.note}
+                          {repo.license ? ` · ${repo.license}` : ""}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </Section>
   );
 }

@@ -1,25 +1,27 @@
-import { useMemo } from "react";
-import { motion } from "framer-motion";
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import { skillGroups, skillProofs, type SkillGroup } from "../content";
 import { Reveal, Section } from "./primitives";
 import { useLive } from "../lib/live";
+import { hapticTap } from "../lib/haptics";
 
-// Recruiter-first ordering (Addendum v3): languages and backend infra before
-// ML/AI, DSA and the rest. Anything not listed keeps its content.ts order.
+// Analytics & BI first under Core / Primary Skills, followed by
+// Technical / Engineering Skills.
 const GROUP_ORDER = [
+  "Data Analysis and Visualization",
+  "Databases and Messaging",
+  "Professional Skills",
+  "Machine Learning and AI",
+  "Generative AI and Agents",
   "Languages",
   "Backend and APIs",
   "Cloud and DevOps",
-  "Databases and Messaging",
-  "Generative AI and Agents",
-  "Machine Learning and AI",
-  "Data Analysis and Visualization",
   "Data Structures and Algorithms",
   "Operating Systems and Networks",
   "System Design",
   "Web",
   "Testing and Practices",
-  "Professional Skills",
 ];
 
 const orderedGroups: SkillGroup[] = [...skillGroups].sort((a, b) => {
@@ -27,6 +29,17 @@ const orderedGroups: SkillGroup[] = [...skillGroups].sort((a, b) => {
   const ib = GROUP_ORDER.indexOf(b.group);
   return (ia === -1 ? GROUP_ORDER.length : ia) - (ib === -1 ? GROUP_ORDER.length : ib);
 });
+
+const TIERS: { key: SkillGroup["tier"]; title: string }[] = [
+  { key: "core", title: "Core / Primary Skills" },
+  { key: "technical", title: "Technical / Engineering Skills" },
+];
+
+const HEADLINE_TECHNICAL_GROUPS = new Set([
+  "Machine Learning and AI",
+  "Generative AI and Agents",
+  "Languages",
+]);
 
 const slug = (name: string) =>
   name
@@ -123,19 +136,92 @@ function SkillFile({ group }: { group: SkillGroup }) {
 }
 
 export function Skills() {
+  const [showAllTech, setShowAllTech] = useState(false);
+
   return (
     <Section id="skills" index="02" cmd="cat requirements.txt" title="Skills" alternate>
-      <p className="mb-6 max-w-3xl text-sm font-semibold text-muted sm:text-base">
-        Grouped by category, most recruiter-relevant first. Chips with an{" "}
+      <p className="mb-8 max-w-3xl text-sm font-semibold text-muted sm:text-base">
+        Organized into core analytics &amp; business skills first, followed by supporting engineering
+        and AI depth. Chips with an{" "}
         <span className="font-bold text-accent">orange underline</span> link to the project,
         experience bullet, or certification that proves them — hover for details.
       </p>
-      <div className="columns-1 gap-5 md:columns-2 lg:columns-3">
-        {orderedGroups.map((group, gi) => (
-          <Reveal key={group.group} delay={(gi % 3) * 0.06} className="mb-5">
-            <SkillFile group={group} />
-          </Reveal>
-        ))}
+      <div className="space-y-12">
+        {TIERS.map((tier) => {
+          const tierGroups = orderedGroups.filter((g) => g.tier === tier.key);
+          const primaryGroups =
+            tier.key === "technical"
+              ? tierGroups.filter((g) => HEADLINE_TECHNICAL_GROUPS.has(g.group))
+              : tierGroups;
+          const extraGroups =
+            tier.key === "technical"
+              ? tierGroups.filter((g) => !HEADLINE_TECHNICAL_GROUPS.has(g.group))
+              : [];
+
+          return (
+            <div key={tier.key}>
+              <Reveal>
+                <h3 className="mb-5 font-display text-xl uppercase text-ink sm:text-2xl">
+                  {tier.title}
+                </h3>
+              </Reveal>
+              <div className="columns-1 gap-5 md:columns-2 lg:columns-3">
+                {primaryGroups.map((group, gi) => (
+                  <Reveal key={group.group} delay={(gi % 3) * 0.06} className="mb-5">
+                    <SkillFile group={group} />
+                  </Reveal>
+                ))}
+              </div>
+
+              {extraGroups.length > 0 && (
+                <div className="mt-2">
+                  <AnimatePresence initial={false}>
+                    {showAllTech && (
+                      <motion.div
+                        key="extra-tech-skills"
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3, ease: "easeOut" }}
+                        className="overflow-hidden"
+                      >
+                        <div className="columns-1 gap-5 pt-2 md:columns-2 lg:columns-3">
+                          {extraGroups.map((group, gi) => (
+                            <div key={group.group} className="mb-5">
+                              <Reveal delay={(gi % 3) * 0.05}>
+                                <SkillFile group={group} />
+                              </Reveal>
+                            </div>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <button
+                    type="button"
+                    aria-expanded={showAllTech}
+                    onClick={() => {
+                      hapticTap();
+                      setShowAllTech((v) => !v);
+                    }}
+                    className="chip mt-2 px-4 py-2 text-sm font-bold"
+                  >
+                    {showAllTech
+                      ? "Hide full technical skill list"
+                      : `Show full technical skill list (${extraGroups.length} more categories)`}
+                    <ChevronDown
+                      className={`size-4 transition-transform duration-200 ${
+                        showAllTech ? "rotate-180" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </Section>
   );

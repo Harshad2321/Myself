@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { identity } from "../content";
 import { useScrolled } from "../hooks";
-import { GithubIcon } from "./icons";
+import { GithubIcon, InsideroneIcon } from "./icons";
 import { hapticTap } from "../lib/haptics";
 
 export function Footer() {
@@ -44,6 +44,17 @@ export function Footer() {
                 className="transition-colors hover:text-accent"
               >
                 LinkedIn
+              </a>
+            </li>
+            <li>
+              <a
+                href={identity.insiderone}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
+              >
+                <InsideroneIcon className="size-4" />
+                insiderOne
               </a>
             </li>
             <li>

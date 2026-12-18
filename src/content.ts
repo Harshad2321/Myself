@@ -20,26 +20,26 @@ export const identity = {
   linkedin: "https://linkedin.com/in/harshad-agrawal-486964322",
   leetcode: "https://leetcode.com/u/harshadagrawal/",
   hackerrank: "https://www.hackerrank.com/profile/harshad_agrawal1",
+  insiderone: "https://www.insiderone.in/id/IOPC-8B9S-PMWR",
   // This site is hosted at myself-gules-psi.vercel.app
   resumePdf: "./assets/Harshad_Agrawal_Resume.pdf",
 };
 
 export const roles = [
-  "AI/ML Engineer",
-  "Multi-Agent Systems Builder",
-  "Data and Analytics",
-  "Backend Developer",
+  "Data Analyst",
+  "Business Analyst",
+  "AI & Analytics Consultant",
 ];
 
 export const heroGreeting = "Hi, my name is";
 export const heroPitch =
-  "Third-year B.Tech (AI and Machine Learning) student at SIT Pune, building multi-agent LLM systems, RAG pipelines and real-time data products. Currently a selected SCAAI research intern in healthcare AI.";
+  "Aspiring Data Analyst & Business Analyst focused on AI Strategy, Business Analytics, and Digital Transformation. Third-year B.Tech (AI & ML) student at SIT Pune and SCAAI research intern turning data and applied AI into measurable business decisions.";
 
 export const aboutParagraphs = [
-  "Third-year B.Tech (Artificial Intelligence and Machine Learning) student at Symbiosis Institute of Technology, Pune, with hands-on experience in multi-agent LLM systems, RAG pipelines, model fine-tuning, anomaly detection, exploratory data analysis, data pipelines and dashboards.",
-  "I have 6+ months of industry experience building production AI and backend infrastructure (Python/FastAPI, Java/Spring Boot, Kafka, Docker/Kubernetes) on a 17-agent, 15-developer platform, and I am a selected SCAAI Research Intern (healthcare AI) working under faculty mentorship.",
-  "My foundation spans statistics, machine learning, deep learning, NLP, data structures and algorithms, operating systems, computer networks, DBMS and system design. I am comfortable with agile SDLC, unit and integration testing, debugging, code review and technical documentation, and with translating between technical and non-technical stakeholders.",
-  "I am Power BI certified and Oracle OCI Multicloud Architect Professional certified, and open to AI/ML/Applied AI, Software Engineer (SDE), Associate Engineer, Data Analyst/Data Science and Business Analyst roles.",
+  "Aspiring Data Analyst and AI & Technology Consultant with hands-on experience in business analytics, Power BI/SQL/Python reporting, KPI dashboards, and applied machine learning — including deep learning and LLM-based systems. Currently pursuing a B.Tech in AI & ML at Symbiosis Institute of Technology, Pune, with research experience at SCAAI.",
+  "I have 6+ months of industry experience building production data, backend, and AI infrastructure (Python/FastAPI, Java/Spring Boot, Kafka, Docker/Kubernetes) on a 17-agent, 15-developer platform, and I am a selected SCAAI Research Intern (healthcare AI) working on EDA, preprocessing, and model evaluation under faculty mentorship.",
+  "My foundation spans statistics, exploratory data analysis, machine learning, deep learning, NLP, DBMS, data structures and algorithms, and system design. I am comfortable with agile SDLC, unit and integration testing, technical documentation, and translating analytical findings between technical and non-technical stakeholders.",
+  "I am Power BI certified, HackerRank SQL (Advanced) certified, and Oracle OCI Multicloud Architect Professional certified, and open to Data Analyst, Business Analyst, AI & Analytics Consulting, Product/Analytics Management, and Applied AI/SDE roles.",
 ];
 
 export const currentlyStatus = {
@@ -51,24 +51,25 @@ export const currentlyStatus = {
 // Manually updated "currently building" line for the hero terminal — keep it
 // in sync with what is actually being worked on.
 export const currentlyBuilding =
-  "healthcare-AI data pipeline (EDA · preprocessing · fine-tuning) @ SCAAI research";
+  "Power BI / SQL analytics & healthcare-AI EDA pipeline @ SCAAI research";
 
 export const openToRoles = [
-  "AI/ML/Applied AI",
-  "Software Engineer (SDE)",
-  "Associate Engineer",
-  "Data Analyst/Data Science",
+  "Data Analyst",
   "Business Analyst",
+  "AI & Analytics Consultant",
+  "Product/Analytics Manager",
+  "Applied AI / SDE",
 ];
 
 export const aboutEducationSummary =
-  "B.Tech AI and ML, SIT Pune · Semester 5 · CGPA 7.85/10 · Expected May 2028";
+  "B.Tech AI and ML, SIT Pune · Semester 6 · CGPA 7.85/10 · Expected May 2028";
 
 export type QuickStat = {
   value: number;
   decimals?: number;
   suffix?: string;
   label: string;
+  note?: string;
 };
 
 export const quickStats: QuickStat[] = [
@@ -77,17 +78,92 @@ export const quickStats: QuickStat[] = [
   { value: 15, label: "developers on the shared codebase" },
   { value: 194, label: "tests in the JanSetu AI suite" },
   { value: 6, suffix: "th", label: "place among 96,000+ participants" },
-  { value: 35, suffix: "+", label: "certifications and course certificates" },
-  { value: 34, label: "GitHub repositories" },
+  {
+    value: 34,
+    label: "certs and courses total",
+    note: "(21 formal certifications + hackathons/workshops)",
+  },
+  { value: 22, label: "GitHub repositories" },
   { value: 7.85, decimals: 2, suffix: "/10", label: "CGPA, B.Tech AI and ML" },
 ];
 
-export type SkillGroup = { group: string; items: string[] };
+export type SkillTier = "core" | "technical";
+export type SkillGroup = { group: string; tier: SkillTier; items: string[] };
 
 export const skillGroups: SkillGroup[] = [
   {
-    group: "Generative AI and Agents",
+    group: "Data Analysis and Visualization",
+    tier: "core",
     items: [
+      "Data Analysis",
+      "SQL",
+      "Power BI",
+      "Python",
+      "Business Analytics",
+      "Excel",
+      "Data Visualization",
+      "Statistical Analysis",
+      "Pandas",
+      "NumPy",
+      "Plotly",
+      "Exploratory Data Analysis",
+      "Data Preprocessing",
+      "Statistics",
+      "Real-time Metric Dashboards",
+      "Reports and Documentation",
+    ],
+  },
+  {
+    group: "Databases and Messaging",
+    tier: "core",
+    items: [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "SQLite",
+      "SQL Server (T-SQL)",
+      "Neo4j",
+      "ChromaDB",
+      "Apache Kafka",
+      "Valkey Streams",
+    ],
+  },
+  {
+    group: "Professional Skills",
+    tier: "core",
+    items: [
+      "Analytical Problem-Solving",
+      "Attention to Detail",
+      "Team Collaboration (15-developer codebase)",
+      "Cross-functional Collaboration",
+      "Presenting Findings",
+      "Problem Structuring",
+    ],
+  },
+  {
+    group: "Machine Learning and AI",
+    tier: "technical",
+    items: [
+      "AI/ML",
+      "PyTorch",
+      "Deep Learning",
+      "NLP",
+      "Scikit-learn",
+      "TensorFlow",
+      "XGBoost",
+      "Supervised and Unsupervised Learning",
+      "Feature Engineering",
+      "Model Training",
+      "Fine-tuning and Evaluation",
+      "Anomaly Detection",
+      "Forecasting",
+    ],
+  },
+  {
+    group: "Generative AI and Agents",
+    tier: "technical",
+    items: [
+      "LLMs",
       "LangChain",
       "LangGraph",
       "RAG",
@@ -100,42 +176,13 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    group: "Machine Learning and AI",
-    items: [
-      "PyTorch",
-      "Scikit-learn",
-      "TensorFlow",
-      "XGBoost",
-      "Supervised and Unsupervised Learning",
-      "Feature Engineering",
-      "Model Training",
-      "Fine-tuning and Evaluation",
-      "Deep Learning",
-      "NLP",
-      "Anomaly Detection",
-      "Forecasting",
-    ],
-  },
-  {
-    group: "Data Analysis and Visualization",
-    items: [
-      "Pandas",
-      "NumPy",
-      "Power BI",
-      "Plotly",
-      "Exploratory Data Analysis",
-      "Data Preprocessing",
-      "Statistics",
-      "Real-time Metric Dashboards",
-      "Reports and Documentation",
-    ],
-  },
-  {
     group: "Languages",
+    tier: "technical",
     items: ["Python", "SQL", "C++", "C", "Java", "TypeScript/JavaScript (familiar)", "OOP"],
   },
   {
     group: "Data Structures and Algorithms",
+    tier: "technical",
     items: [
       "Arrays",
       "Strings",
@@ -162,6 +209,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     group: "Operating Systems and Networks",
+    tier: "technical",
     items: [
       "Processes and Threads",
       "CPU Scheduling",
@@ -179,6 +227,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     group: "System Design",
+    tier: "technical",
     items: [
       "Low-Level Design (OOP, SOLID, Design Patterns)",
       "API Design",
@@ -190,6 +239,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     group: "Backend and APIs",
+    tier: "technical",
     items: [
       "FastAPI",
       "Flask",
@@ -203,22 +253,10 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    group: "Databases and Messaging",
-    items: [
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "SQLite",
-      "SQL Server (T-SQL)",
-      "Neo4j",
-      "ChromaDB",
-      "Apache Kafka",
-      "Valkey Streams",
-    ],
-  },
-  {
     group: "Cloud and DevOps",
+    tier: "technical",
     items: [
+      "Linux",
       "Oracle Cloud Infrastructure (OCI)",
       "Docker",
       "Docker Compose",
@@ -226,30 +264,23 @@ export const skillGroups: SkillGroup[] = [
       "GitLab CI/CD",
       "GitHub Actions",
       "Git",
-      "Linux",
       "Nginx",
     ],
   },
-  { group: "Web", items: ["React 19", "TypeScript", "HTML", "CSS", "Flask", "Streamlit"] },
+  {
+    group: "Web",
+    tier: "technical",
+    items: ["React 19", "TypeScript", "HTML", "CSS", "Flask", "Streamlit"],
+  },
   {
     group: "Testing and Practices",
+    tier: "technical",
     items: [
       "Pytest (unit and integration)",
       "Debugging",
       "Code Review",
       "Technical Documentation",
       "Agile/SDLC",
-    ],
-  },
-  {
-    group: "Professional Skills",
-    items: [
-      "Analytical Problem-Solving",
-      "Attention to Detail",
-      "Team Collaboration (15-developer codebase)",
-      "Cross-functional Collaboration",
-      "Presenting Findings",
-      "Problem Structuring",
     ],
   },
 ];
@@ -259,9 +290,10 @@ export const skillGroups: SkillGroup[] = [
 // lists, or certifications). AWS is deliberately NOT listed — it appears only
 // as a hackathon organizer; OCI is what is actually certified.
 export const coreStack: { name: string; note: string; secondary?: boolean }[] = [
-  { name: "Git", note: "GitLab CI/CD and GitHub Actions pipelines at Akiyam Solutions" },
-  { name: "Python", note: "FastAPI services, ML pipelines, LangGraph agents, LeetCode (8 solved)" },
   { name: "SQL", note: "HackerRank SQL (Advanced), Microsoft SQL Server certifications" },
+  { name: "Python", note: "Data analysis, ML pipelines, FastAPI services, LangGraph agents" },
+  { name: "Power BI", note: "Microsoft Power BI Online certified, executive KPI dashboards" },
+  { name: "Git", note: "GitLab CI/CD and GitHub Actions pipelines at Akiyam Solutions" },
   { name: "C++", note: "DSA & problem solving (13 LeetCode problems solved), C++ STL" },
   { name: "C", note: "Languages coursework & problem solving (7 LeetCode problems solved)" },
   { name: "Java", note: "Spring Boot microservices, Delivery Route Cost Optimizer" },
@@ -383,10 +415,62 @@ export type FeaturedProject = {
 
 export const featuredProjects: FeaturedProject[] = [
   {
+    title: "powerbi-sales-performance-dashboard",
+    year: "2026",
+    pitch:
+      "Identified key regional sales drivers, margin trends, and revenue concentration across product segments through interactive executive KPI dashboards.",
+    bullets: [
+      "Surfaced actionable sales and profitability insights for decision-makers by consolidating multi-table transaction data into executive KPI views.",
+      "Built interactive drill-downs across region, category, and time period using DAX measures, star-schema data modeling, and Python/Excel data cleaning.",
+      "Standardized recurring performance reporting with automated variance, YoY growth, and top/bottom-performer tracking.",
+    ],
+    tech: ["Power BI", "DAX", "Python", "Excel", "Data Visualization"],
+    repos: [
+      {
+        name: "powerbi-sales-performance-dashboard",
+        url: "https://github.com/Harshad2321/powerbi-sales-performance-dashboard",
+      },
+    ],
+    tags: ["Data/Analytics"],
+  },
+  {
+    title: "ExperimentIQ: A/B Testing & Causal Analytics",
+    year: "2026",
+    pitch:
+      "Enabled data-backed marketing and product rollout decisions by quantifying experiment lift, statistical significance, and causal uplift.",
+    bullets: [
+      "Evaluates campaign and product experiments by automating A/B testing, statistical significance analysis, and confidence interval reporting.",
+      "Supports customer segmentation and ML-powered uplift modeling to target high-impact cohorts before full rollout.",
+      "Translates causal analytics results into clear go/no-go recommendations for marketing and analytics stakeholders.",
+    ],
+    tech: ["Python", "Statistical Analysis", "A/B Testing", "Causal Inference", "Pandas", "SciPy"],
+    repos: [{ name: "ExperimentIQ", url: "https://github.com/Harshad2321/ExperimentIQ" }],
+    tags: ["Data/Analytics", "ML/DL"],
+  },
+  {
+    title: "telco-customer-churn-prediction",
+    year: "2025",
+    pitch:
+      "Identified high-risk customer segments and key retention drivers to support proactive churn-reduction strategies in telecom operations.",
+    bullets: [
+      "Quantified churn risk factors across contract type, tenure, and billing patterns using exploratory data analysis and feature engineering.",
+      "Evaluated 6 classification models with cross-validation, SMOTE/class-weight imbalance handling, and GridSearchCV hyperparameter tuning.",
+      "Packaged model comparisons and feature importance findings for business-ready retention targeting.",
+    ],
+    tech: ["Python", "Scikit-learn", "XGBoost", "Pandas", "SMOTE", "Jupyter Notebook"],
+    repos: [
+      {
+        name: "telco-customer-churn-prediction",
+        url: "https://github.com/Harshad2321/telco-customer-churn-prediction",
+      },
+    ],
+    tags: ["Data/Analytics", "ML/DL"],
+  },
+  {
     title: "NanoGPT: Character-Level Transformer from Scratch",
     year: "2025",
     pitch:
-      "Character-level GPT built from scratch in PyTorch, following Andrej Karpathy's 'Let's Build GPT.'",
+      "Demonstrated end-to-end sequence modeling and autoregressive text generation mechanics by building and evaluating a transformer from first principles.",
     bullets: [
       "Character-level GPT built from scratch in PyTorch, following Andrej Karpathy's 'Let's Build GPT.' Implements self-attention, multi-head attention, and transformer blocks without pre-built libraries.",
       "Custom scaled dot-product attention, residual connections, layer normalization, and causal masking for autoregressive sequence generation.",
@@ -397,10 +481,24 @@ export const featuredProjects: FeaturedProject[] = [
     tags: ["ML/DL", "GenAI/Agents"],
   },
   {
+    title: "mcp-smartcache: Caching Gateway for MCP Tools",
+    year: "2026",
+    pitch:
+      "Reduced redundant LLM tool-call overhead and response latency by introducing deterministic caching and request coalescing at the gateway layer.",
+    bullets: [
+      "A caching gateway for Model Context Protocol (MCP) tools, featuring Redis-backed response caching, deterministic cache keys, policy-based cache control, request coalescing, and TTL management.",
+      "Deterministic cache keys generated across tool parameters with configurable per-tool TTLs and explicit cache invalidation policies.",
+      "Request coalescing eliminates duplicate concurrent tool requests ('thundering herd') while preserving transparent JSON-RPC protocol compliance.",
+    ],
+    tech: ["Python", "Redis", "Model Context Protocol (MCP)", "FastAPI", "AsyncIO", "Apache 2.0"],
+    repos: [{ name: "mcp-smartcache", url: "https://github.com/Harshad2321/mcp-smartcache" }],
+    tags: ["GenAI/Agents"],
+  },
+  {
     title: "JanSetu-AI: Multi-Agent Civic Incident Platform",
     year: "2026",
     pitch:
-      "A LangGraph-orchestrated civic incident platform that triages, prioritises and closes reports through cooperating specialist agents.",
+      "Streamlined civic incident triage, 0-100 prioritization, and auditable closure verification through coordinated specialist agents.",
     bullets: [
       "Multi-agent civic incident platform built with React, FastAPI, and LangGraph. Combines NLP/vision triage, geospatial duplicate detection, explainable prioritization, adaptive recovery, and evidence handling.",
       "LangGraph-orchestrated 15-state machine coordinating six specialist agents and an independent Critic for triage, explainable 0-100 prioritisation, response planning, adaptive recovery and mandatory closure verification. React/TypeScript dashboard, REST API, append-only audit log.",
@@ -413,24 +511,24 @@ export const featuredProjects: FeaturedProject[] = [
       "Evaluation: 100% macro-F1 on the in-domain synthetic test set; 73.3% on the disjoint-vocabulary challenge set, with the limitation documented. Simulation-based academic prototype.",
   },
   {
-    title: "mcp-smartcache: Caching Gateway for MCP Tools",
+    title: "FairLens-AI: Human-AI Conversation Analysis",
     year: "2026",
     pitch:
-      "A caching gateway for Model Context Protocol (MCP) tools, optimizing latency and reducing LLM tool overhead.",
+      "Surfaced bias, toxicity, and conversational dominance metrics in human-AI interactions to support safer, more aligned AI deployments.",
     bullets: [
-      "A caching gateway for Model Context Protocol (MCP) tools, featuring Redis-backed response caching, deterministic cache keys, policy-based cache control, request coalescing, and TTL management.",
-      "Deterministic cache keys generated across tool parameters with configurable per-tool TTLs and explicit cache invalidation policies.",
-      "Request coalescing eliminates duplicate concurrent tool requests ('thundering herd') while preserving transparent JSON-RPC protocol compliance.",
+      "Full-stack web app analyzing human-AI conversations for bias, toxicity, and behavioral patterns using Google Generative AI (Gemini).",
+      "Deconstructs multi-turn conversational trajectories into granular scores for toxicity, conversational dominance, and subtle systemic bias.",
+      "Interactive analytics dashboard providing real-time ethical alignment insights, visual pattern breakdowns, and structured evaluation reports.",
     ],
-    tech: ["Python", "Redis", "Model Context Protocol (MCP)", "FastAPI", "AsyncIO", "Apache 2.0"],
-    repos: [{ name: "mcp-smartcache", url: "https://github.com/Harshad2321/mcp-smartcache" }],
-    tags: ["GenAI/Agents"],
+    tech: ["JavaScript", "React", "Node.js", "Google Gemini AI", "Tailwind CSS", "Data Analytics"],
+    repos: [{ name: "FairLens-AI", url: "https://github.com/Harshad2321/FairLens-AI" }],
+    tags: ["GenAI/Agents", "Full-stack/Web"],
   },
   {
     title: "Exoplanet-Classifier: Hunting Exoplanets with AI (NASA)",
     year: "2025",
     pitch:
-      "Built for NASA Space Apps Challenge 2025: 'A World Away: Hunting for Exoplanets with AI' using NASA open datasets.",
+      "Classified candidate exoplanets from astrophysical false positives across NASA mission datasets to accelerate transit screening.",
     bullets: [
       "Built for NASA Space Apps Challenge 2025: 'A World Away: Hunting for Exoplanets with AI.' Advanced AI systems to classify exoplanets using NASA's open datasets.",
       "Processes photometric light curve transit observations from Kepler Objects of Interest (KOI), K2, and TESS missions to detect candidate planet transits.",
@@ -444,20 +542,6 @@ export const featuredProjects: FeaturedProject[] = [
       },
     ],
     tags: ["ML/DL", "Data/Analytics", "Hackathon"],
-  },
-  {
-    title: "FairLens-AI: Human-AI Conversation Analysis",
-    year: "2026",
-    pitch:
-      "Full-stack web app analyzing human-AI conversations for bias, toxicity, and behavioral patterns using Google Generative AI (Gemini).",
-    bullets: [
-      "Full-stack web app analyzing human-AI conversations for bias, toxicity, and behavioral patterns using Google Generative AI (Gemini).",
-      "Deconstructs multi-turn conversational trajectories into granular scores for toxicity, conversational dominance, and subtle systemic bias.",
-      "Interactive analytics dashboard providing real-time ethical alignment insights, visual pattern breakdowns, and structured evaluation reports.",
-    ],
-    tech: ["JavaScript", "React", "Node.js", "Google Gemini AI", "Tailwind CSS", "Data Analytics"],
-    repos: [{ name: "FairLens-AI", url: "https://github.com/Harshad2321/FairLens-AI" }],
-    tags: ["GenAI/Agents", "Full-stack/Web"],
   },
 ];
 
@@ -476,49 +560,42 @@ export const githubProjects: GithubProject[] = [
   {
     name: "telco-customer-churn-prediction",
     lang: "Jupyter",
-    desc: "End-to-end ML pipeline predicting telecom churn: EDA, feature engineering, class-imbalance handling (SMOTE/class weights), 6-model comparison with cross-validation & GridSearchCV tuning.",
+    desc: "End-to-end Python/Scikit-learn/XGBoost churn classification pipeline with SMOTE balancing, cross-validation, and GridSearchCV tuning.",
     url: "https://github.com/Harshad2321/telco-customer-churn-prediction",
-    tags: ["ML/DL", "Data/Analytics"],
-  },
-  {
-    name: "Pneumonia-Detection-from-Chest-X-Rays",
-    lang: "Jupyter",
-    desc: "Deep learning pneumonia detection using DenseNet121, image preprocessing, fine-tuning, threshold optimization, and Grad-CAM explainability.",
-    url: "https://github.com/Harshad2321/Pneumonia-Detection-from-Chest-X-Rays-using-Deep-Learning",
-    tags: ["ML/DL"],
-  },
-  {
-    name: "AgriSakha",
-    lang: "JavaScript",
-    desc: "Multilingual, AI-powered platform for personalized, real-time crop advisory with voice-first and offline-first design.",
-    url: "https://github.com/Harshad2321/AgriSakha",
-    tags: ["Hackathon", "Full-stack/Web", "GenAI/Agents"],
+    tags: ["Data/Analytics", "ML/DL"],
   },
   {
     name: "Delivery-Route-Cost-Optimizer",
     lang: "Java",
-    desc: "Route/cost optimization tool for calculating optimal transit pathways and operational logistics cost reduction.",
+    desc: "Reduced operational logistics costs by calculating optimal transit pathways across delivery networks. Implemented route and cost optimization algorithms in Java.",
     url: "https://github.com/Harshad2321/Delivery-Route-Cost-Optimizer",
     tags: ["Data/Analytics"],
   },
   {
-    name: "Handwritten_Digit_Recognition_ANN",
+    name: "MindMetrics",
     lang: "Jupyter",
-    desc: "ANN with TensorFlow/Keras, includes overfitting analysis, Dropout, EarlyStopping, and adaptive learning rate tuning.",
-    url: "https://github.com/Harshad2321/Handwritten_Digit_Recognition_ANN.ipynb",
+    desc: "Predicted stress levels and generated personalized wellness insights from physiological and lifestyle data using Digital Twin methodology and XGBoost.",
+    url: "https://github.com/Harshad2321/MindMetrics",
+    tags: ["Data/Analytics", "ML/DL"],
+  },
+  {
+    name: "Pneumonia-Detection-from-Chest-X-Rays",
+    lang: "Jupyter",
+    desc: "Automated pneumonia screening from chest X-rays with visual explainability to assist clinical triage. Built using DenseNet121 fine-tuning, threshold optimization, and Grad-CAM.",
+    url: "https://github.com/Harshad2321/Pneumonia-Detection-from-Chest-X-Rays-using-Deep-Learning",
     tags: ["ML/DL"],
   },
   {
-    name: "Twitter-Sentiment-Analysis",
+    name: "Handwritten_Digit_Recognition_ANN",
     lang: "Jupyter",
-    desc: "Sentiment analysis on Twitter data utilizing NLP preprocessing, feature extraction, and classification models.",
-    url: "https://github.com/Harshad2321/Twitter-Sentiment-Analysis",
+    desc: "Evaluated neural network generalization and reduced overfitting on handwritten digit classification. Implemented with TensorFlow/Keras, Dropout, EarlyStopping, and adaptive learning rate tuning.",
+    url: "https://github.com/Harshad2321/Handwritten_Digit_Recognition_ANN.ipynb",
     tags: ["ML/DL"],
   },
   {
     name: "Email-Spam-Detection",
     lang: "Jupyter",
-    desc: "Spam classification project comparing TF-IDF vectorization and machine learning classifiers on message corpora.",
+    desc: "Filtered unwanted messages with high precision by benchmarking text classification pipelines on message corpora. Built with TF-IDF vectorization and supervised ML classifiers.",
     url: "https://github.com/Harshad2321/Email-Spam-Detection",
     tags: ["ML/DL"],
   },
@@ -526,14 +603,21 @@ export const githubProjects: GithubProject[] = [
     name: "Netflix-UI-Clone",
     lang: "HTML/CSS",
     license: "MIT",
-    desc: "Responsive Netflix landing page clone.",
+    desc: "Recreated a responsive streaming storefront layout to practice clean component hierarchy and cross-device CSS. Built with semantic HTML and CSS.",
     url: "https://github.com/Harshad2321/Netflix-UI-Clone",
     tags: ["Full-stack/Web"],
   },
   {
+    name: "PBL-1",
+    lang: "Python",
+    desc: "Delivered an offline, zero-API-cost interactive simulation game navigating family scenarios. Built with a locally hosted Mistral 7B model on Ollama.",
+    url: "https://github.com/Harshad2321/PBL-1",
+    tags: ["GenAI/Agents"],
+  },
+  {
     name: "Myself",
     lang: "TypeScript",
-    desc: "This portfolio itself: React, TypeScript, Tailwind CSS, neo-brutalist terminal-inspired UI, interactive project showcases, GitHub + LeetCode integration.",
+    desc: "Showcases analytics, consulting, and engineering work in a fast, interactive portfolio with live GitHub and LeetCode metrics. Built with React, TypeScript, and Tailwind CSS.",
     url: "https://github.com/Harshad2321/Myself",
     liveUrl: "https://myself-gules-psi.vercel.app/",
     tags: ["Full-stack/Web"],
@@ -544,20 +628,30 @@ export const privateProjects: GithubProject[] = [
   {
     name: "Legal-AI-Simplifier",
     lang: "TypeScript",
-    desc: "AI-powered platform that transforms complex legal documents into clear, actionable insights using Google Cloud AI.",
+    desc: "Reduced contract review friction by transforming complex legal documents into clear, actionable summaries. Built with TypeScript and Google Cloud AI.",
     isPrivate: true,
     tags: ["GenAI/Agents", "Full-stack/Web"],
   },
   {
     name: "ByteNotes",
     lang: "JavaScript",
-    desc: "Full-stack app letting users upload PDFs and ask AI-powered questions about their content. Built with React, Node.js, and Hugging Face integration.",
+    desc: "Accelerated document research by enabling instant Q&A over uploaded PDFs. Built with React, Node.js, and Hugging Face integration.",
     isPrivate: true,
     tags: ["GenAI/Agents", "Full-stack/Web"],
   },
 ];
 
 export const openSourceRow = [
+  {
+    name: "financial-market-prediction",
+    note: "quant analytics fork",
+    url: "https://github.com/Harshad2321/financial-market-prediction",
+  },
+  {
+    name: "A-Ray-of-Hope-LMS",
+    note: "LMS fork",
+    url: "https://github.com/Harshad2321/A-Ray-of-Hope-LMS",
+  },
   { name: "ReShare", note: "fork", url: "https://github.com/Harshad2321/ReShare" },
   { name: "aiondemand", note: "AIoD SDK fork", license: "MIT", url: "https://github.com/Harshad2321/aiondemand" },
   {
@@ -582,7 +676,7 @@ export const hackathons: Hackathon[] = [
   {
     name: "AI for Bharat Hackathon",
     context: "AWS/Hack2Skill",
-    date: "Jun 2026",
+    date: "Apr 2026",
     result: "Final Round; 6th among 96,000+ participants",
     id: "2026H2S04AIFB-P00384",
     highlight: true,
@@ -596,7 +690,7 @@ export const hackathons: Hackathon[] = [
   {
     name: "ISRO Bharatiya Antariksh Hackathon 2026",
     context: "Participation",
-    date: "Aug 2026",
+    date: "Jun 2026",
     id: "2026H2S06BAH-P11316",
   },
   {
@@ -608,7 +702,7 @@ export const hackathons: Hackathon[] = [
   {
     name: "Gen AI Exchange Hackathon 2025",
     context: "Google Cloud (Hack2skill)",
-    date: "Jan 2026",
+    date: "Aug 2025",
     id: "2025H2S08GH-P801475",
   },
   { name: "NASA International Space Apps Challenge", context: "", date: "Oct 2025" },
@@ -651,7 +745,7 @@ export const education = {
   degree: "B.Tech in Artificial Intelligence and Machine Learning",
   institute: "Symbiosis Institute of Technology, Pune",
   period: "Expected May 2028",
-  status: "Semester 5",
+  status: "Semester 6",
   cgpa: "7.85/10",
   coursework: [
     "Statistics",
@@ -714,18 +808,6 @@ export const certGroups: CertGroup[] = [
         date: "Sep 2025",
         credentialId: "088BB575E062",
       },
-      {
-        title: "SQL (Basic)",
-        issuer: "HackerRank",
-        date: "Sep 2025",
-        credentialId: "2C401DB7DD60",
-      },
-      {
-        title: "CSS (Basic)",
-        issuer: "HackerRank",
-        date: "Sep 2025",
-        credentialId: "94BF76AAADE4",
-      },
     ],
   },
   {
@@ -769,6 +851,12 @@ export const certGroups: CertGroup[] = [
         title: "Microsoft Power BI Online",
         issuer: "Infosys Springboard",
         date: "Oct 2026",
+      },
+      {
+        title: "Career Passport (iOPC)",
+        issuer: "insiderOne",
+        credentialId: "IOPC-8B9S-PMWR",
+        url: "https://www.insiderone.in/id/IOPC-8B9S-PMWR",
       },
     ],
   },
@@ -834,7 +922,7 @@ export const codingProfiles = [
     name: "GitHub",
     handle: "Harshad2321",
     url: identity.github,
-    stat: "34 repositories",
+    stat: "22 repositories",
   },
   {
     name: "LeetCode",

@@ -1,5 +1,3 @@
-import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
 import { GraduationCap, MapPin, Sparkles } from "lucide-react";
 import {
   aboutEducationSummary,
@@ -8,81 +6,9 @@ import {
   education,
   identity,
   openToRoles,
-  quickStats,
 } from "../content";
 import { Chip, Reveal, Section } from "./primitives";
 import { FlexCardButton } from "./FlexCard";
-
-function CountUp({
-  to,
-  decimals = 0,
-  duration = 1300,
-}: {
-  to: number;
-  decimals?: number;
-  duration?: number;
-}) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const reduce = useReducedMotion();
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    if (reduce) {
-      setValue(to);
-      return;
-    }
-    let raf = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setValue(to * eased);
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, to, duration, reduce]);
-
-  return <span ref={ref}>{value.toFixed(decimals)}</span>;
-}
-
-// The quick stats rendered as terminal output — real numbers, no self-rated
-// skill meters. Keys are slugged from the quickStats labels in content.ts.
-const statKey = (label: string) =>
-  label
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]/g, "")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 3)
-    .join("_");
-
-function StatsTerminal() {
-  return (
-    <div className="term">
-      <div className="term-head">
-        <span className="term-dot" aria-hidden="true" />
-        <span className="term-dot" aria-hidden="true" />
-        <span className="term-dot" aria-hidden="true" />
-        <span className="ml-2">~/about $ cat stats.log</span>
-      </div>
-      <div className="term-body">
-        {quickStats.map((stat) => (
-          <p key={stat.label} className="flex flex-wrap gap-x-2">
-            <span className="min-w-[16rem] flex-1 truncate">{statKey(stat.label)}</span>
-            <span className="tok">=</span>{" "}
-            <span className="tval">
-              <CountUp to={stat.value} decimals={stat.decimals} />
-              {stat.suffix ?? ""}
-            </span>
-          </p>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 // Level bar framing for the education line — the number is the real semester.
 function LevelBar() {
@@ -188,14 +114,8 @@ export function About() {
         </Reveal>
       </div>
 
-      <Reveal className="mt-14">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h3 className="font-mono text-sm font-bold text-accent">
-            <span className="text-muted">~/about</span> $ cat stats.log
-          </h3>
-          <FlexCardButton />
-        </div>
-        <StatsTerminal />
+      <Reveal className="mt-10 flex justify-end">
+        <FlexCardButton />
       </Reveal>
     </Section>
   );

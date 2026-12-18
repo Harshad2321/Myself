@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, FileDown } from "lucide-react";
 import { heroGreeting, heroPitch, identity, currentlyBuilding, roles } from "../content";
-import { GithubIcon, HackerrankIcon, LeetcodeIcon, LinkedinIcon } from "./icons";
+import { GithubIcon, HackerrankIcon, InsideroneIcon, LeetcodeIcon, LinkedinIcon } from "./icons";
 import { Magnetic, PrimaryButton, SecondaryButton } from "./primitives";
 import { Scramble } from "./Scramble";
 import { celebrate } from "../lib/celebrate";
@@ -57,7 +57,7 @@ function StatusTerminal() {
   const rows: [string, string][] = [
     ["open_to_work", "true"],
     ["hackathon_rank", "6th / 96,000+"],
-    ["semester", "5/8 · CGPA 7.85/10"],
+    ["semester", "6/8 · CGPA 7.85/10"],
   ];
   return (
     <div className="term w-full max-w-md">
@@ -80,7 +80,7 @@ function StatusTerminal() {
         <p className="mt-1">
           <span className="term-prompt">$</span> wc -l experience.log
         </p>
-        <p className="tval">6+ mo industry · 17-agent platform · 194 tests passing</p>
+        <p className="tval">6+ mo industry · BI/analytics &amp; AI · 17-agent platform</p>
         <p className="mt-1">
           <span className="term-prompt">$</span> cat building_now.txt
         </p>
@@ -95,6 +95,7 @@ const socials = [
   { label: "LinkedIn", href: identity.linkedin, Icon: LinkedinIcon },
   { label: "LeetCode", href: identity.leetcode, Icon: LeetcodeIcon },
   { label: "HackerRank", href: identity.hackerrank, Icon: HackerrankIcon },
+  { label: "insiderOne", href: identity.insiderone, Icon: InsideroneIcon },
 ];
 
 export function Hero() {
@@ -188,7 +189,7 @@ export function Hero() {
             <span className="text-accent">$</span> status --check →{" "}
             <span className="text-ink">open_to_work: true</span> ·{" "}
             <span className="text-ink">rank 6th/96,000+</span> ·{" "}
-            <span className="text-ink">sem 5/8</span>
+            <span className="text-ink">sem 6/8</span>
           </p>
         </motion.div>
 

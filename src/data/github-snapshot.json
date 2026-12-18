@@ -1,24 +1,24 @@
 {
   "login": "Harshad2321",
-  "publicRepos": 34,
+  "publicRepos": 22,
   "followers": 11,
-  "stars": 13,
+  "stars": 8,
   "topLanguages": [
     {
       "name": "Python",
-      "pct": 89
-    },
-    {
-      "name": "HTML",
-      "pct": 5
+      "pct": 96
     },
     {
       "name": "Jupyter Notebook",
-      "pct": 4
+      "pct": 3
     },
     {
       "name": "TypeScript",
-      "pct": 3
+      "pct": 0
+    },
+    {
+      "name": "HTML",
+      "pct": 0
     },
     {
       "name": "JavaScript",
@@ -32,53 +32,53 @@
   "calendar": null,
   "recentRepos": [
     {
-      "name": "NanoGPT",
-      "description": "Character-level GPT built from scratch in PyTorch, following Andrej Karpathy's 'Let's Build GPT.'",
+      "name": "Harshad2321",
+      "description": null,
+      "language": null,
+      "stars": 1,
+      "pushedAt": "2026-12-18T12:56:45Z",
+      "url": "https://github.com/Harshad2321/Harshad2321"
+    },
+    {
+      "name": "powerbi-sales-performance-dashboard",
+      "description": "End-to-end Business Intelligence and Sales Performance Analytics project using Power BI, Excel, DAX, and Python. Features interactive dashboards, data cleaning, star-schema modeling, KPI tracking, revenue and profitability analysis, regional performance insights, and business recommendations using a reproducible synthetic retail dataset.",
+      "language": "Python",
+      "stars": 0,
+      "pushedAt": "2026-12-18T10:57:29Z",
+      "url": "https://github.com/Harshad2321/powerbi-sales-performance-dashboard"
+    },
+    {
+      "name": "telco-customer-churn-prediction",
+      "description": "End-to-end ML pipeline predicting telecom customer churn — EDA, feature engineering, class-imbalance handling (SMOTE/class weights), 6-model comparison with cross-validation & GridSearchCV tuning, calibration, interpretability (permutation importance), and a leak-free sklearn Pipeline saved for production use.",
       "language": "Jupyter Notebook",
       "stars": 0,
-      "pushedAt": "2026-11-05T12:00:00Z",
-      "url": "https://github.com/Harshad2321/NanoGPT"
+      "pushedAt": "2026-12-18T10:14:40Z",
+      "url": "https://github.com/Harshad2321/telco-customer-churn-prediction"
     },
     {
-      "name": "mcp-smartcache",
-      "description": "A caching gateway for Model Context Protocol (MCP) tools, featuring Redis-backed response caching, deterministic cache keys, policy-based cache control, request coalescing, and TTL management.",
+      "name": "Email-Spam-Detection",
+      "description": "A machine learning-based Spam Detection project that classifies messages as Spam or Not Spam using NLP techniques, text preprocessing, and TF-IDF vectorization with a trained classification model.",
+      "language": "Jupyter Notebook",
+      "stars": 0,
+      "pushedAt": "2026-12-18T07:57:28Z",
+      "url": "https://github.com/Harshad2321/Email-Spam-Detection"
+    },
+    {
+      "name": "ExperimentIQ",
+      "description": "An end-to-end marketing experimentation and causal analytics platform featuring A/B testing, statistical significance analysis, customer segmentation, and ML-powered uplift modeling to turn campaign data into actionable business decisions.",
       "language": "Python",
       "stars": 0,
-      "pushedAt": "2026-11-04T12:00:00Z",
-      "url": "https://github.com/Harshad2321/mcp-smartcache"
-    },
-    {
-      "name": "JanSetu-AI",
-      "description": "Multi-agent civic incident platform built with React, FastAPI, and LangGraph. Combines NLP/vision triage, geospatial duplicate detection, explainable prioritization, adaptive recovery, and evidence-gated simulated resolution.",
-      "language": "Python",
-      "stars": 0,
-      "pushedAt": "2026-10-19T14:31:53Z",
-      "url": "https://github.com/Harshad2321/JanSetu-AI"
-    },
-    {
-      "name": "Exoplanet-Classifier-NASA-KOI-K2-TESS-",
-      "description": "NASA Space Apps Challenge 2025 entry using KOI, K2 and TESS data to classify exoplanets.",
-      "language": "Python",
-      "stars": 0,
-      "pushedAt": "2026-10-18T10:00:00Z",
-      "url": "https://github.com/Harshad2321/Exoplanet-Classifier-NASA-KOI-K2-TESS-"
-    },
-    {
-      "name": "FairLens-AI",
-      "description": "Full-stack app analysing human-AI conversations for bias, toxicity and behavioural patterns, using Google Generative AI (Gemini).",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushedAt": "2026-10-16T10:00:00Z",
-      "url": "https://github.com/Harshad2321/FairLens-AI"
+      "pushedAt": "2026-12-18T07:26:27Z",
+      "url": "https://github.com/Harshad2321/ExperimentIQ"
     },
     {
       "name": "Myself",
-      "description": "This portfolio itself: React, TypeScript, Tailwind CSS, neo-brutalist terminal-inspired UI, interactive project showcases, GitHub + LeetCode integration.",
+      "description": "A modern developer portfolio built with React, TypeScript, and Tailwind CSS, featuring a neo-brutalist terminal-inspired UI, interactive project showcases, GitHub integration, and LeetCode stats.",
       "language": "TypeScript",
       "stars": 1,
-      "pushedAt": "2026-11-10T16:00:00Z",
+      "pushedAt": "2026-11-10T11:49:06Z",
       "url": "https://github.com/Harshad2321/Myself"
     }
   ],
-  "fetchedAt": "2026-11-10T16:53:00.000Z"
+  "fetchedAt": "2026-12-18T12:57:49.238Z"
 }

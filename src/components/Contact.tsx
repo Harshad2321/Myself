@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Check, Copy, Eye, Mail, MapPin, Phone, Send } from "lucide-react";
 import { identity, openToRoles } from "../content";
-import { GithubIcon, HackerrankIcon, LeetcodeIcon, LinkedinIcon } from "./icons";
+import { GithubIcon, HackerrankIcon, InsideroneIcon, LeetcodeIcon, LinkedinIcon } from "./icons";
 import { PrimaryButton, Reveal, Section } from "./primitives";
 import { celebrate } from "../lib/celebrate";
 import { hapticTap, hapticMoment } from "../lib/haptics";
@@ -74,6 +74,12 @@ const links = [
     value: "harshad_agrawal1",
     href: identity.hackerrank,
     Icon: HackerrankIcon,
+  },
+  {
+    label: "insiderOne",
+    value: "IOPC-8B9S-PMWR",
+    href: identity.insiderone,
+    Icon: InsideroneIcon,
   },
 ];
 

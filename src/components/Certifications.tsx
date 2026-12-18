@@ -5,7 +5,13 @@ import { certGroups, hackathons } from "../content";
 import { Reveal, Section } from "./primitives";
 import { hapticTap } from "../lib/haptics";
 
-const filters = ["All", ...certGroups.map((g) => g.group), "Hackathon participations"] as const;
+const DEFAULT_GROUPS = new Set(["Data and Analytics", "Cloud and Databases"]);
+const filters = [
+  "Data & Cloud",
+  "All",
+  ...certGroups.map((g) => g.group),
+  "Hackathon participations",
+] as const;
 type Filter = (typeof filters)[number];
 
 // Badge-wall medallions: cream tile, comic-ink border, orange check — one
@@ -31,7 +37,7 @@ function Medallion({ index }: { index: number }) {
 }
 
 export function Certifications() {
-  const [filter, setFilter] = useState<Filter>("All");
+  const [filter, setFilter] = useState<Filter>("Data & Cloud");
 
   const totalCredentials = useMemo(
     () => certGroups.reduce((sum, g) => sum + g.items.length, 0),
@@ -39,6 +45,11 @@ export function Certifications() {
   );
 
   const groups = useMemo(() => {
+    if (filter === "Data & Cloud") {
+      return certGroups
+        .filter((g) => DEFAULT_GROUPS.has(g.group))
+        .sort((a, b) => (a.group === "Data and Analytics" ? -1 : b.group === "Data and Analytics" ? 1 : 0));
+    }
     if (filter === "All") return certGroups;
     if (filter === "Hackathon participations") return [];
     return certGroups.filter((g) => g.group === filter);

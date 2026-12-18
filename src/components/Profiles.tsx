@@ -1,5 +1,7 @@
 import { Award, UserCheck } from "lucide-react";
 import { codingProfiles, githubBadges, githubDeveloperProgramMember } from "../content";
+import ghSnapshot from "../data/github-snapshot.json";
+import { useLive } from "../lib/live";
 import { GithubIcon, HackerrankIcon, LeetcodeIcon } from "./icons";
 import { Reveal, Section } from "./primitives";
 import { GitHubLive, LeetCodeLive } from "./LiveWidgets";
@@ -11,6 +13,9 @@ const profileIcons: Record<string, typeof GithubIcon> = {
 };
 
 export function Profiles() {
+  const { github } = useLive();
+  const repoCount = github?.data.publicRepos ?? ghSnapshot.publicRepos;
+
   return (
     <Section
       id="profiles"
@@ -42,8 +47,10 @@ export function Profiles() {
                     </span>
                   </div>
                   <p className="mt-4 font-display text-lg text-[#17130b]">{profile.name}</p>
-                  {profile.stat && (
-                    <p className="mt-1 text-sm font-semibold text-[#45403a]">{profile.stat}</p>
+                  {(profile.name === "GitHub" ? `${repoCount} repositories` : profile.stat) && (
+                    <p className="mt-1 text-sm font-semibold text-[#45403a]">
+                      {profile.name === "GitHub" ? `${repoCount} repositories` : profile.stat}
+                    </p>
                   )}
                 </a>
               </li>
@@ -83,7 +90,7 @@ export function Profiles() {
             )}
           </ul>
           <p className="mt-4 text-sm font-semibold text-[#45403a]">
-            34 repositories on{" "}
+            {repoCount} repositories on{" "}
             <a
               href="https://github.com/Harshad2321?tab=repositories"
               target="_blank"
