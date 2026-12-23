@@ -37,7 +37,7 @@ export const heroPitch =
 
 export const aboutParagraphs = [
   "Aspiring Data Analyst and AI & Technology Consultant with hands-on experience in business analytics, Power BI/SQL/Python reporting, KPI dashboards, and applied machine learning — including deep learning and LLM-based systems. Currently pursuing a B.Tech in AI & ML at Symbiosis Institute of Technology, Pune, with research experience at SCAAI.",
-  "I have 6+ months of industry experience building production data, backend, and AI infrastructure (Python/FastAPI, Java/Spring Boot, Kafka, Docker/Kubernetes) on a 17-agent, 15-developer platform, and I am a selected SCAAI Research Intern (healthcare AI) working on EDA, preprocessing, and model evaluation under faculty mentorship.",
+  "I have 6+ months of industry experience building production data, backend, and AI infrastructure (Python/FastAPI, Java/Spring Boot, Kafka, Docker/Kubernetes) on a 17-agent platform built by a seven-person team I led, and I am a selected SCAAI Research Intern (healthcare AI) working on EDA, preprocessing, and model evaluation under faculty mentorship.",
   "My foundation spans statistics, exploratory data analysis, machine learning, deep learning, NLP, DBMS, data structures and algorithms, and system design. I am comfortable with agile SDLC, unit and integration testing, technical documentation, and translating analytical findings between technical and non-technical stakeholders.",
   "I am Power BI certified, HackerRank SQL (Advanced) certified, and Oracle OCI Multicloud Architect Professional certified, and open to Data Analyst, Business Analyst, AI & Analytics Consulting, Product/Analytics Management, and Applied AI/SDE roles.",
 ];
@@ -134,7 +134,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       "Analytical Problem-Solving",
       "Attention to Detail",
-      "Team Collaboration (15-developer codebase)",
+      "Team Collaboration (codebase built by a seven-person team)",
       "Cross-functional Collaboration",
       "Presenting Findings",
       "Problem Structuring",
@@ -304,7 +304,7 @@ export const coreStack: { name: string; note: string; secondary?: boolean }[] = 
   },
   { name: "OCI", note: "Oracle Cloud Infrastructure 2025 Multicloud Architect Professional" },
   { name: "Docker", note: "CI/CD pipelines with deployment gates at Akiyam Solutions" },
-  { name: "Kubernetes", note: "Kubernetes/Helm deployments on a 15-developer platform" },
+  { name: "Kubernetes", note: "Kubernetes/Helm deployments on a platform built by a seven-person team" },
   { name: "FastAPI", note: "MCP gateway with RBAC on a 17-agent LLM system" },
 ];
 
@@ -377,14 +377,14 @@ export const experience: ExperienceItem[] = [
     role: "AI Engineer Intern",
     org: "Akiyam Solutions",
     period: "Dec 2025 to Jun 2026",
-    note: "Projects: HRMS Swarm Platform (17-agent, 15-developer) and Bioinformatics AI Platform",
+    note: "Projects: HRMS Swarm Platform (17-agent, seven-person team) and Bioinformatics AI Platform",
     bullets: [
       "Designed and built a FastAPI-based MCP gateway with Role-Based Access Control (RBAC), defining permissions and routing across a 17-agent, multi-provider LLM system; reviewed and merged by senior engineers.",
       "Designed Kafka topic structure and consumer groups (with Valkey Streams) for reliable, ordered, traceable inter-agent communication.",
       "Built FastAPI services and Neo4j + ChromaDB retrieval pipelines for a bioinformatics research platform, with retrieval from PubMed and bioRxiv. Administered Linux-based deployment infrastructure.",
-      "Wrote Pytest unit and integration tests and debugged services on a 15-developer codebase, incorporating PR code review feedback on every change.",
+      "Wrote Pytest unit and integration tests and debugged services on a codebase built by a seven-person team, incorporating PR code review feedback on every change.",
       "Built CI/CD pipelines (GitLab CI/CD, Docker, Kubernetes/Helm) with deployment gates; authored technical documentation.",
-      "Worked in an agile 15-developer team, using AI coding tools to speed up routine work while validating all output.",
+      "Led an agile seven-person team, using AI coding tools to speed up routine work while validating all output.",
     ],
   },
 ];
@@ -418,7 +418,7 @@ export const featuredProjects: FeaturedProject[] = [
     title: "powerbi-sales-performance-dashboard",
     year: "2026",
     pitch:
-      "Identified key regional sales drivers, margin trends, and revenue concentration across product segments through interactive executive KPI dashboards.",
+      "Analyzed synthetic retail sales data in an interactive Power BI dashboard, highlighting regional target attainment, margin trends, and channel mix.",
     bullets: [
       "Surfaced actionable sales and profitability insights for decision-makers by consolidating multi-table transaction data into executive KPI views.",
       "Built interactive drill-downs across region, category, and time period using DAX measures, star-schema data modeling, and Python/Excel data cleaning.",
@@ -437,11 +437,11 @@ export const featuredProjects: FeaturedProject[] = [
     title: "ExperimentIQ: A/B Testing & Causal Analytics",
     year: "2026",
     pitch:
-      "Enabled data-backed marketing and product rollout decisions by quantifying experiment lift, statistical significance, and causal uplift.",
+      "Analyzed the historical Hillstrom email experiment (42,613 records), quantifying conversion lift and building a statistical decision engine.",
     bullets: [
       "Evaluates campaign and product experiments by automating A/B testing, statistical significance analysis, and confidence interval reporting.",
-      "Supports customer segmentation and ML-powered uplift modeling to target high-impact cohorts before full rollout.",
-      "Translates causal analytics results into clear go/no-go recommendations for marketing and analytics stakeholders.",
+      "Applied Holm-Bonferroni-adjusted segment testing to identify the top responding segments.",
+      "Built a five-state decision engine using statistical and practical significance thresholds.",
     ],
     tech: ["Python", "Statistical Analysis", "A/B Testing", "Causal Inference", "Pandas", "SciPy"],
     repos: [{ name: "ExperimentIQ", url: "https://github.com/Harshad2321/ExperimentIQ" }],
@@ -451,9 +451,9 @@ export const featuredProjects: FeaturedProject[] = [
     title: "telco-customer-churn-prediction",
     year: "2025",
     pitch:
-      "Identified high-risk customer segments and key retention drivers to support proactive churn-reduction strategies in telecom operations.",
+      "Analyzed 7,043 records from the IBM Telco sample and quantified $139,130.85 in monthly revenue tied to churned accounts (30.5% of revenue); compared models and churn associations.",
     bullets: [
-      "Quantified churn risk factors across contract type, tenure, and billing patterns using exploratory data analysis and feature engineering.",
+      "Quantified churn associations across contract type, tenure, and billing patterns using exploratory data analysis and feature engineering.",
       "Evaluated 6 classification models with cross-validation, SMOTE/class-weight imbalance handling, and GridSearchCV hyperparameter tuning.",
       "Packaged model comparisons and feature importance findings for business-ready retention targeting.",
     ],
